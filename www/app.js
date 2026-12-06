@@ -254,7 +254,7 @@
     return llamar({ accion: 'verificar', sesion: st.sesion, codigo: codigo }).then(function (r) {
       sonar(r.resultado === 'VALIDO');
       var a = r.alumno;
-      var foto = a && /^https:\/\//.test(a.foto || '') ? '<img src="' + h(a.foto) + '" alt="">' : '<div class="ph">🏐</div>';
+      var foto = a && /^(https:\/\/|data:image\/(png|jpe?g|gif|webp);base64,)/i.test(a.foto || '') ? '<img src="' + h(a.foto) + '" alt="">' : '<div class="ph">🏐</div>';
       pintar(r.resultado, foto +
         '<div><div class="est">' + (TXT[r.resultado] || h(r.resultado)) + '</div>' +
         (a ? '<div class="nom">' + h(a.nombre) + '</div><small>' + h(a.codigo) + (a.nivel ? ' · ' + h(a.nivel) : '') + '</small><small>Vence: <b>' + h(fecha(a.vigente_hasta)) + '</b></small>' +
