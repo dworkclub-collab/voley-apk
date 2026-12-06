@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B3D91">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src 'self' blob: mediastream:; object-src 'none'; base-uri 'none'">
+  <title>Vóley Club</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header id="cab">
+    <span class="logo">🏐</span><span id="titulo">Vóley Club</span><span class="esp"></span>
+    <button id="bLinterna" class="oculto" title="Linterna" aria-label="Linterna">🔦</button>
+    <button id="bVolver" class="oculto">← Volver</button>
+  </header>
+
+  <!-- 0) Inicio -->
+  <section id="vInicio" class="pantalla oculto">
+    <div class="card">
+      <div class="hero">🏐</div>
+      <h2>Bienvenido</h2>
+      <p id="estadoUrl">Escuela de vóley</p>
+      <button class="btn grande" id="irEscanear">📷 Escanear carnets<small>Para administradores y encargados</small></button>
+      <button class="btn grande sec" id="irApp">🏐 Abrir la app completa<small>Pagos, alumnos, mi carnet</small></button>
+      <p class="pie"><a href="#" id="irConfig">⚙️ Cambiar la URL de la app</a></p>
+    </div>
+  </section>
+
+  <!-- 1) Configuración: URL /exec -->
+  <section id="vConfig" class="pantalla oculto">
+    <div class="card">
+      <h2>Conectar con tu app</h2>
+      <p>La forma más fácil: <b>escanea el QR de cualquier carnet</b> y la app se conecta sola.</p>
+      <button class="btn sec" id="cfgEscanear" type="button">📷 Escanear un carnet</button>
+      <p class="sep">o pega la URL que termina en <b>/exec</b></p>
+      <form id="fConfig">
+        <label>URL de la app<input type="url" name="url" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="none" autocomplete="off"></label>
+        <button class="btn">Guardar</button>
+        <div class="msg" id="msgConfig"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2) Login del staff -->
+  <section id="vLogin" class="pantalla oculto">
+    <div class="card">
+      <h2>Ingreso del staff</h2>
+      <p>Usa tu usuario de administrador o encargado.</p>
+      <form id="fLogin">
+        <label>Usuario (correo)<input type="text" name="u" autocomplete="username" autocapitalize="none" required></label>
+        <label>Contraseña<input type="password" name="c" autocomplete="current-password" required></label>
+        <label class="chk"><input type="checkbox" name="r" checked> Mantener sesión en este celular</label>
+        <button class="btn">Ingresar</button>
+        <div class="msg" id="msgLogin"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3) Escáner -->
+  <section id="vScan" class="oculto">
+    <video id="video" class="oculto" playsinline muted autoplay></video>
+    <div class="marco"></div>
+    <div class="ayuda" id="ayuda">Apunta al QR del carnet</div>
+    <button class="btn sec oculto" id="iniciar">📷 Activar cámara</button>
+    <div class="cargando oculto" id="spin"></div>
+    <div id="aviso" class="oculto"></div>
+    <div id="res" class="oculto"></div>
+    <form class="barra" id="fMan">
+      <input type="text" id="txt" placeholder="Código o DNI" autocomplete="off" autocapitalize="none">
+      <button>OK</button>
+      <button type="button" id="bSalir" class="gris">Salir</button>
+    </form>
+  </section>
+
+  <script src="capacitor.js"></script>
+  <script src="jsQR.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+# Compila el APK de Vóley Club cada vez que subes cambios (o con el botón "Run workflow").
+# Resultado: pestaña "Releases" del repositorio → archivo VoleyClub.apk
+name: Compilar APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Instalar dependencias
+        run: npm ci || npm install
+
+      - name: Preparar la web (ofuscada) y el proyecto Android
+        run: |
+          npm run build
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+          npm run android
+
+      - name: Compilar APK firmado
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk ../VoleyClub.apk
+
+      - name: Guardar APK (Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoleyClub-apk
+          path: VoleyClub.apk
+
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Vóley Club 1.${{ github.run_number }}
+          body: Descarga **VoleyClub.apk** desde el celular e instálalo.
+          files: VoleyClub.apk
